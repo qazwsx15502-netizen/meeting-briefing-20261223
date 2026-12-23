@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>會議簡報（二）：AI 即時辨識 × 運動預測市場套利構想與風險評估</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <header class="topbar no-print">
+      <div>
+        <div class="topbar-meta">
+          <a href="./index.html" class="pill">← 回簡報首頁</a>
+          <span class="pill pill-warning">會議簡報 2 / 2 · 運動預測市場專題</span>
+          <span>2026-12-23</span>
+        </div>
+        <h1 class="topbar-title">AI 即時辨識 × 預測市場運動套利構想與實務風險</h1>
+      </div>
+      <div class="controls">
+        <button id="btnModeToggle" type="button" class="btn">切換總覽閱讀</button>
+        <button id="btnPrint" type="button" class="btn">列印 / 存 PDF</button>
+        <button id="themeBtn" type="button" class="btn">◐ 主題</button>
+      </div>
+    </header>
+
+    <nav id="slideNavBar" class="nav-wrap no-print">
+      <div class="nav-top">
+        <span id="slideCounter" class="mono" style="font-weight:700;color:var(--text);">第 1 / 6 頁</span>
+        <span>支援鍵盤 ← / → 方向鍵切換投影片</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-fill" style="width:16.67%"></div>
+      </div>
+      <div id="slideTabs" class="tabs"></div>
+    </nav>
+
+    <main id="slidesContainer">
+
+      <!-- SLIDE 1 -->
+      <section class="slide-panel" data-title="01 專題封面">
+        <div style="margin-bottom:14px;">
+          <span class="pill pill-warning">2026-12-23 會議紀要（運動預測市場與套利探討）</span>
+        </div>
+        <h2 class="slide-h1">用 AI 即時看球搶賠率跳動：<br />潛力構想、盤口現實與四大實務死穴</h2>
+        <p class="lead">
+          這份簡報整理本次會議關於「AI 專用影像／數據模型結合預測市場（Prediction Market）」的完整討論——涵蓋交易機制、三大球種可行性評估、平台盤口橫向比較、訊號延遲與 360 天風控實戰教訓，以及理性 POC 路線。
+        </p>
+
+        <div class="grid grid-4">
+          <div class="card">
+            <div class="eyebrow">01 核心機制</div>
+            <div class="card-title">出手瞬間搶賠率</div>
+            <p class="card-text">畫面幀數＋物理數據即時推算，程式自動進場並動態避險。</p>
+          </div>
+          <div class="card">
+            <div class="eyebrow" style="color:var(--accent);">02 球種評估</div>
+            <div class="card-title">棒球數據潛力最高</div>
+            <p class="card-text">對比 NBA 樣本數不足、棒球精細物理特徵與足球逆轉紅利。</p>
+          </div>
+          <div class="card">
+            <div class="eyebrow" style="color:var(--success);">03 盤口選擇</div>
+            <div class="card-title">預測市場 vs 運彩/地下</div>
+            <p class="card-text">合規 API、盤口深度、台彩抽水延遲與地下盤出金風險。</p>
+          </div>
+          <div class="card">
+            <div class="eyebrow" style="color:var(--danger);">04 實務雷區</div>
+            <div class="card-title">延遲與 360 天風控</div>
+            <p class="card-text">海外轉播慢 3 秒就變接盤、手點太快仍遭凍帳的真實教訓。</p>
+          </div>
+        </div>
+
+        <div class="divider-footer">
+          <span>性質聲明：本份簡報純粹還原會議討論與風險分析，不構成任何投資或投注建議。</span>
+          <span class="mono">6 Slides</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 2 -->
+      <section class="slide-panel hidden" data-title="02 即時套利機制">
+        <div class="eyebrow">Mechanism · 核心交易構想</div>
+        <h2 class="slide-h2">從「主觀玄學猜球」轉向「關鍵球出手瞬間的程式搶跑」</h2>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 760 116" style="width:100%;min-width:600px;height:auto;" role="img" aria-label="即時影像下單與避險流程">
+            <rect x="8" y="22" width="132" height="70" rx="10" fill="var(--surface)" stroke="var(--border)" />
+            <text x="74" y="46" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">1. 關鍵瞬間</text>
+            <text x="74" y="66" text-anchor="middle" fill="var(--text)" font-size="12">投籃 / 揮棒出手</text>
+            <text x="74" y="81" text-anchor="middle" fill="var(--text-muted)" font-size="12">決定勝負那一球</text>
+
+            <line x1="142" y1="57" x2="168" y2="57" stroke="var(--primary)" stroke-width="2" />
+            <polygon points="168,52 176,57 168,62" fill="var(--primary)" />
+
+            <rect x="178" y="22" width="152" height="70" rx="10" fill="var(--surface)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="254" y="46" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">2. 專用模型判讀</text>
+            <text x="254" y="66" text-anchor="middle" fill="var(--text)" font-size="12">畫面幀數＋聲音＋歷史數據</text>
+            <text x="254" y="81" text-anchor="middle" fill="var(--text-muted)" font-size="12">即時推算進球機率</text>
+
+            <line x1="332" y1="57" x2="358" y2="57" stroke="var(--primary)" stroke-width="2" />
+            <polygon points="358,52 366,57 358,62" fill="var(--primary)" />
+
+            <rect x="368" y="22" width="152" height="70" rx="10" fill="var(--surface)" stroke="var(--success)" stroke-width="1.5" />
+            <text x="444" y="46" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">3. 程式 API 搶單</text>
+            <text x="444" y="66" text-anchor="middle" fill="var(--text)" font-size="12">搶在賠率大跳前進場</text>
+            <text x="444" y="81" text-anchor="middle" fill="var(--text-muted)" font-size="12">吃下瞬間定價落差</text>
+
+            <line x1="522" y1="57" x2="548" y2="57" stroke="var(--warning)" stroke-width="2" />
+            <polygon points="548,52 556,57 548,62" fill="var(--warning)" />
+
+            <rect x="558" y="22" width="192" height="70" rx="10" fill="var(--surface)" stroke="var(--warning)" stroke-width="1.5" />
+            <text x="654" y="46" text-anchor="middle" fill="var(--warning)" font-size="12" font-weight="700">4. 動態對沖 / 止損</text>
+            <text x="654" y="66" text-anchor="middle" fill="var(--text)" font-size="12">若誤判沒進→立刻反手平倉</text>
+            <text x="654" y="81" text-anchor="middle" fill="var(--text-muted)" font-size="12">僅承受小幅磨耗成本</text>
+          </svg>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-title">為什麼機器模型有機會勝過主觀猜測？</div>
+            <ul class="list">
+              <li>人類主觀判斷容易陷入「玄學」與情緒偏誤，機器模型不會受情緒影響。</li>
+              <li>模型能同時融合既有數據（熱點、防守距離、歷史命中率）與即時畫面幀數。</li>
+              <li>出手到結果落地只有一兩秒，必須靠<strong>程式自動下單</strong>才有機會搶到賠率跳動。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">混合架構設想：賽前數據底倉 × 賽中即時避險</div>
+            <ul class="list">
+              <li>針對無法高頻即時下單的盤口，可拆分為兩層操作：</li>
+              <li><strong>賽前</strong>：依據硬數據建立基礎倉位（靜態數字單）。</li>
+              <li><strong>賽中</strong>：在支援即時 API 的預測市場，透過模型即時對沖避險，發現誤判就反手把單子「刨掉」。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3 -->
+      <section class="slide-panel hidden" data-title="03 球種可行性">
+        <div class="eyebrow" style="color:var(--accent);">Sport Selection · 哪種運動最適合切入？</div>
+        <h2 class="slide-h2">籃球、棒球、足球橫向評估：越能數據化、逆轉紅利越大越好</h2>
+
+        <div class="grid grid-3">
+          <div class="card card-success">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <strong style="font-size:16px;">⚾ 棒球</strong>
+              <span class="pill pill-success">會中呼聲最高</span>
+            </div>
+            <ul class="list" style="margin-top:12px;">
+              <li><strong>極度數據化</strong>：所有球類裡數據最精細，且焦點在單一投打對決（不像團體球類牽涉十人意志）。</li>
+              <li><strong>物理推算搶跑</strong>：擊球瞬間利用畫面與聲音推算<strong>擊球初速（Exit Velocity）與仰角（Launch Angle）</strong>。</li>
+              <li><strong>逆轉紅利</strong>：大眾以為這打擊率打不出來，結果轟出逆轉球時，預測市場瞬間賠率空間最大。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <strong style="font-size:16px;">🏀 NBA 籃球</strong>
+              <span class="pill pill-warning">樣本數瓶頸</span>
+            </div>
+            <ul class="list" style="margin-top:12px;">
+              <li><strong>既有數據豐富</strong>：聯盟已有防守者距離、各球員不同熱點命中率等追蹤資料。</li>
+              <li><strong>致命痛點（樣本數不夠）</strong>：細切到單一球員在特定熱點的出手時，樣本數其實很小（例：Curry 一季約投進 300 顆三分、出手約 1,000 球，再細分統計顯著性不足）。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <strong style="font-size:16px;">⚽ 足球</strong>
+              <span class="pill pill-accent">高賠率跳動</span>
+            </div>
+            <ul class="list" style="margin-top:12px;">
+              <li><strong>單次跳幅大</strong>：進球稀缺，一旦出現進球或逆轉，賠率跳動遠高於高得分球類，且全球觀眾多、盤口厚。</li>
+              <li><strong>樣本與標的限制</strong>：單場關鍵逆轉樣本偏少，實務上常需搭配大小分、讓分盤或跨球類一起看。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>選品硬門檻：</strong>必須挑選<strong>看的人多、盤口夠厚</strong>的賽事（冷門項目如跑步沒盤口也打不起來），且要有「關鍵逆轉才讓賠率大跳」的機制才有紅利。
+        </div>
+      </section>
+
+      <!-- SLIDE 4 -->
+      <section class="slide-panel hidden" data-title="04 平台盤口對比">
+        <div class="eyebrow" style="color:var(--success);">Market Microstructure · 交易場所比較</div>
+        <h2 class="slide-h2">要去哪裡下單？合規預測市場 vs 台灣運彩 vs 地下盤</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>平台類型</th>
+                <th>合規與出金</th>
+                <th>即時程式下單 / 流動性</th>
+                <th>會議結論與定位</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong style="color:var(--text);">海外合規預測市場</strong>
+                  <div style="font-size:12px;">Polymarket / IBKR / Kalshi</div>
+                </td>
+                <td>
+                  <span class="pill pill-success">相對合規安心</span>
+                  <div style="font-size:12px;margin-top:6px;">如 IBKR 預測市場無違法顧慮</div>
+                </td>
+                <td>具標準訂單簿與 API，可程式高速下單；應挑選<strong>盤口最厚、伺服器最快</strong>的平台。</td>
+                <td style="color:var(--success);font-weight:700;">即時模型搶跑與動態避險的唯一可行主戰場</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--text);">台灣運彩（台彩）</strong></td>
+                <td><span class="pill">境內合法</span></td>
+                <td><strong style="color:var(--danger);">抽水（縮水）過重</strong>，且盤口更新極慢（會中提到更新可能慢達 <strong>30 秒</strong>）。</td>
+                <td>幾乎無法與 Polymarket 雙邊對打套利（除非極端確定反盤）。</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--text);">傳統地下賭盤</strong></td>
+                <td>
+                  <span class="pill pill-danger">極高出金風險</span>
+                  <div style="font-size:12px;color:var(--danger);margin-top:6px;">「可以入金、出不了金」</div>
+                </td>
+                <td>傳統賠率表面較好、伺服器快，但<strong>未必有 API 與訂單簿機制</strong>，無法做即時高頻單。</td>
+                <td style="color:var(--danger);font-weight:700;">不適合即時搶跑；頂多賽前靜態單，但出金風險致命。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SLIDE 5 -->
+      <section class="slide-panel hidden" data-title="05 四大死穴與風控">
+        <div class="eyebrow" style="color:var(--danger);">Reality Check · 實務四大死穴</div>
+        <h2 class="slide-h2">訊號慢 3 秒就變接盤，手點太快一樣被鎖 360 天</h2>
+
+        <!-- Interactive Latency Simulator -->
+        <div class="card card-highlight" style="margin-bottom:18px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:15px;">⏱️ 互動模擬：不同訊號源延遲，對搶跑優勢的真實影響</strong>
+            <span id="latencyBadge" class="pill pill-danger mono">台灣轉播源（慢 3.0 秒）</span>
+          </div>
+
+          <div class="slider-row">
+            <label for="latencySlider" style="font-size:13px;color:var(--text-muted);white-space:nowrap;">拖動畫面延遲：</label>
+            <input id="latencySlider" type="range" min="0" max="30" step="0.5" value="3" />
+            <span id="latencyVal" class="mono" style="font-weight:800;width:62px;text-align:right;">3.0 秒</span>
+          </div>
+
+          <div class="grid grid-3">
+            <div style="background:var(--surface);border:1px solid var(--border-subtle);border-radius:10px;padding:12px;">
+              <div style="font-size:12px;color:var(--text-muted);">海外盤口已反映比例</div>
+              <div id="marketPricedIn" class="metric-val text-danger">94%</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid var(--border-subtle);border-radius:10px;padding:12px;">
+              <div style="font-size:12px;color:var(--text-muted);">此刻進場的真實處境</div>
+              <div id="edgeStatus" style="font-size:14px;font-weight:700;margin-top:6px;" class="text-danger">高價接盤（賠率已飆高）</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid var(--border-subtle);border-radius:10px;padding:12px;">
+              <div style="font-size:12px;color:var(--text-muted);">對應會議實測經驗</div>
+              <div id="latencyRef" style="font-size:12.5px;margin-top:4px;color:var(--text);">台灣看海外轉播常慢約 3 秒，球進時盤口早拉滿。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card card-danger">
+            <span class="pill pill-danger">死穴 2 · 平台風控與 360 天凍帳</span>
+            <p class="card-text" style="margin-top:10px;">
+              平台會抓網頁解析、滑鼠軌跡、點擊速度與切換位置。會中真實教訓：<strong>純手動點太快、一直贏錢照樣被風控（錄影證明＋白金帳號都無效）</strong>。先凍 1 個月（小過），透過「內轉」測試出金後再操作一次，直接升級最高規格 <strong style="color:var(--danger);">360 天凍結</strong>（大過／紙板號）。
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill pill-warning">死穴 3 · 多源基建與執行力</span>
+            <p class="card-text" style="margin-top:10px;">
+              大家看到的畫面來源完全不同（現場最快、各家串流延遲不一）。要打通即時多訊號源、多報價源與極低延遲程式下單，沒有極強工程執行力根本「體感搞不到」。
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill pill-accent">死穴 4 · 機會成本反思</span>
+            <p class="card-text" style="margin-top:10px;">
+              會中也有人冷靜提醒：這條路基建重、對手盤極強、風控極嚴，<strong>市場上可能有更多更好賺、執行阻力更低的策略</strong>，未必非要硬啃這塊。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6 -->
+      <section class="slide-panel hidden" data-title="06 落地路徑與警訊">
+        <div class="eyebrow">Next Steps &amp; Reality · 落地路線與尾聲警訊</div>
+        <h2 class="slide-h2">先做小 POC 驗證真能贏錢，同時認清你的對手盤是誰</h2>
+
+        <div class="grid grid-2">
+          <div class="card card-highlight">
+            <div class="card-title text-primary">理性推進原則：先 POC 實盤驗證，再談擴張</div>
+            <ol class="list">
+              <li><strong>拒絕空談大餅</strong>：不要一開始就扯百倍千倍、發幣或「文明級品牌」，那些都太遙遠。</li>
+              <li><strong>單點突破做 POC</strong>：挑選單一高數據化球種（如棒球）搭配合規 API 盤口，先跑通最小可行概念驗證。</li>
+              <li><strong>先贏錢再分享複製</strong>：確認模型＋訊號速度真的能在真實盤口穩定獲利後，再來整理分享與放大。</li>
+            </ol>
+          </div>
+
+          <div class="card card-warning">
+            <div class="card-title text-warning">尾聲幽默歪樓背後的真相：「預測」vs「創造結果」</div>
+            <p class="card-text" style="margin-bottom:8px;">
+              會議尾聲大家笑談：辛苦預測結果太慢了，站在違法邊緣的人直接「操作／創造結果」才最快——舉了幾個荒謬卻點出本質的例子：
+            </p>
+            <ul class="list">
+              <li>戲稱穿馬賽克衣衝進球場干擾比賽結果（被禁入場 5 年也無所謂）。</li>
+              <li>演講者被盤口猜會不會唸出某五個字，本人自己下單然後故意講出來。</li>
+              <li>地緣衝突／重大事件前疑似內線先下單、事件發生直接 TP。</li>
+            </ul>
+            <div class="callout" style="margin-top:12px;padding:12px;">
+              <strong>嚴肅啟示：</strong>在預測市場裡，散戶量化模型最大的對手盤往往是「物理速度更快的現場源」與「掌握資訊不對稱／內線的人」，評估期望值前務必計入這個逆向選擇成本。
+            </div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>總結一句話：</strong>這套構想很有技術魅力，但成敗關鍵不在模型本身準不準，而在<strong>「訊號延遲、盤口深度與風控存活率」</strong>。
+        </div>
+      </section>
+
+    </main>
+
+    <footer id="slideFooterNav" class="footer-nav no-print">
+      <button id="btnPrev" type="button" class="btn">← 上一頁</button>
+      <div class="footer-label">會議簡報（二）· 運動預測市場專題</div>
+      <button id="btnNext" type="button" class="btn btn-primary">下一頁 →</button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function initTheme() {
+      const saved = localStorage.getItem('briefing-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      let theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('themeBtn');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          theme = theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          localStorage.setItem('briefing-theme', theme);
+        });
+      }
+    })();
+
+    const slides = Array.from(document.querySelectorAll('.slide-panel'));
+    const slideTabs = document.getElementById('slideTabs');
+    const slideCounter = document.getElementById('slideCounter');
+    const progressBar = document.getElementById('progressBar');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const btnModeToggle = document.getElementById('btnModeToggle');
+    const btnPrint = document.getElementById('btnPrint');
+    const slideNavBar = document.getElementById('slideNavBar');
+    const slideFooterNav = document.getElementById('slideFooterNav');
+
+    let currentIdx = 0;
+    let isOverview = false;
+
+    slides.forEach((slide, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = slide.dataset.title || `第 ${idx + 1} 頁`;
+      btn.className = 'tab-btn';
+      btn.addEventListener('click', () => goToSlide(idx));
+      slideTabs.appendChild(btn);
+    });
+
+    function render() {
+      if (isOverview) {
+        slides.forEach(s => s.classList.remove('hidden'));
+        slideNavBar.style.display = 'none';
+        slideFooterNav.style.display = 'none';
+        btnModeToggle.textContent = '返回簡報模式';
+        return;
+      }
+      slideNavBar.style.display = 'flex';
+      slideFooterNav.style.display = 'flex';
+      btnModeToggle.textContent = '切換總覽閱讀';
+
+      slides.forEach((s, i) => s.classList.toggle('hidden', i !== currentIdx));
+      slideCounter.textContent = `第 ${currentIdx + 1} / ${slides.length} 頁`;
+      progressBar.style.width = `${((currentIdx + 1) / slides.length) * 100}%`;
+      btnPrev.disabled = currentIdx === 0;
+      btnNext.disabled = currentIdx === slides.length - 1;
+
+      Array.from(slideTabs.children).forEach((tab, i) => {
+        tab.classList.toggle('active', i === currentIdx);
+      });
+    }
+
+    function goToSlide(idx) {
+      currentIdx = Math.max(0, Math.min(slides.length - 1, idx));
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    btnPrev.addEventListener('click', () => goToSlide(currentIdx - 1));
+    btnNext.addEventListener('click', () => goToSlide(currentIdx + 1));
+    btnModeToggle.addEventListener('click', () => { isOverview = !isOverview; render(); });
+    btnPrint.addEventListener('click', () => window.print());
+
+    document.addEventListener('keydown', (e) => {
+      if (isOverview || e.target.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') goToSlide(currentIdx + 1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') goToSlide(currentIdx - 1);
+    });
+
+    const slider = document.getElementById('latencySlider');
+    const latencyVal = document.getElementById('latencyVal');
+    const latencyBadge = document.getElementById('latencyBadge');
+    const marketPricedIn = document.getElementById('marketPricedIn');
+    const edgeStatus = document.getElementById('edgeStatus');
+    const latencyRef = document.getElementById('latencyRef');
+
+    function updateLatency() {
+      const sec = parseFloat(slider.value);
+      latencyVal.textContent = `${sec.toFixed(1)} 秒`;
+      if (sec <= 0.5) {
+        latencyBadge.textContent = '現場直連 / 極低延遲（≤ 0.5 秒）';
+        latencyBadge.className = 'pill pill-success mono';
+        marketPricedIn.textContent = '15%';
+        marketPricedIn.className = 'metric-val text-success';
+        edgeStatus.textContent = '具備顯著搶跑空間';
+        edgeStatus.className = 'text-success';
+        latencyRef.textContent = '接近現場肉眼與專業低延遲數據源，才有機會比市場先反映。';
+      } else if (sec <= 2.0) {
+        latencyBadge.textContent = '高速海外串流（0.5 – 2.0 秒）';
+        latencyBadge.className = 'pill pill-warning mono';
+        marketPricedIn.textContent = '65%';
+        marketPricedIn.className = 'metric-val text-warning';
+        edgeStatus.textContent = '紅利大幅縮水，僅剩殘餘滑價空間';
+        edgeStatus.className = 'text-warning';
+        latencyRef.textContent = '必須拼模型推算速度與極致網路路由，否則容易被專業做市商搶先。';
+      } else if (sec < 10.0) {
+        latencyBadge.textContent = `台灣轉播常見延遲（${sec.toFixed(1)} 秒）`;
+        latencyBadge.className = 'pill pill-danger mono';
+        marketPricedIn.textContent = '94%';
+        marketPricedIn.className = 'metric-val text-danger';
+        edgeStatus.textContent = '高價接盤（賠率早已拉高）';
+        edgeStatus.className = 'text-danger';
+        latencyRef.textContent = '會中實測痛點：台灣看海外賽事轉播常慢約 3 秒，球進時海外盤口早就跳完。';
+      } else {
+        latencyBadge.textContent = `嚴重滯後（${sec.toFixed(1)} 秒，類台彩更新）`;
+        latencyBadge.className = 'pill pill-danger mono';
+        marketPricedIn.textContent = '100%';
+        marketPricedIn.className = 'metric-val text-danger';
+        edgeStatus.textContent = '完全喪失即時套利可能';
+        edgeStatus.className = 'text-danger';
+        latencyRef.textContent = '類似台彩約 30 秒才更新且高抽水，只能看極端反盤，無法做高頻搶跑。';
+      }
+    }
+    slider.addEventListener('input', updateLatency);
+    updateLatency();
+
+    render();
+  </script>
+</body>
+</html>

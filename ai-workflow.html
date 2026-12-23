@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>會議簡報（一）：AI 專用模型、領域 Know-how 與 Agent 自動化落地</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <header class="topbar no-print">
+      <div>
+        <div class="topbar-meta">
+          <a href="./index.html" class="pill">← 回簡報首頁</a>
+          <span class="pill pill-primary">會議簡報 1 / 2 · 通用 AI 實戰篇</span>
+          <span>2026-12-23</span>
+        </div>
+        <h1 class="topbar-title">AI 專用模型 × 領域 Know-how × Agent 自動化落地</h1>
+      </div>
+      <div class="controls">
+        <button id="btnModeToggle" type="button" class="btn">切換總覽閱讀</button>
+        <button id="btnPrint" type="button" class="btn">列印 / 存 PDF</button>
+        <button id="themeBtn" type="button" class="btn">◐ 主題</button>
+      </div>
+    </header>
+
+    <nav id="slideNavBar" class="nav-wrap no-print">
+      <div class="nav-top">
+        <span id="slideCounter" class="mono" style="font-weight:700;color:var(--text);">第 1 / 7 頁</span>
+        <span>支援鍵盤 ← / → 方向鍵切換投影片</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-fill" style="width:14.3%"></div>
+      </div>
+      <div id="slideTabs" class="tabs"></div>
+    </nav>
+
+    <main id="slidesContainer">
+
+      <!-- SLIDE 1 -->
+      <section class="slide-panel" data-title="01 封面總覽">
+        <div style="margin-bottom:14px;">
+          <span class="pill pill-primary">2026-12-23 會議精華（通用 AI 實戰篇）</span>
+        </div>
+        <h2 class="slide-h1">如何讓 AI 從「陪聊工具」<br />真正落地成「自動產出的團隊」？</h2>
+        <p class="lead">
+          這份簡報整理了本次會議中關於 AI 工程落地與實務方法論的核心討論：為什麼即時視覺任務需要「專用小模型」、缺乏領域 Know-how 為什麼會踩坑，以及如何透過架構分工與明確的驗收標準，讓 AI Agent 接近 One-shot 完成專案。
+        </p>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <div class="eyebrow">Part 01 · 模型策略</div>
+            <div class="card-title">用 AI 訓練專用模型</div>
+            <p class="card-text">即時畫面判斷別靠通用 LLM 硬扛，改用 Coding Agent 幫你訓練專屬輕量影像模型。</p>
+          </div>
+          <div class="card">
+            <div class="eyebrow" style="color:var(--accent);">Part 02 · 專業壁壘</div>
+            <div class="card-title">領域 Know-how 校準</div>
+            <p class="card-text">以匹克球動作分析為例，沒有專家把關就無法分辨 AI 建議的真偽與程度分級。</p>
+          </div>
+          <div class="card">
+            <div class="eyebrow" style="color:var(--success);">Part 03 · 自動化落地</div>
+            <div class="card-title">One-shot Agent 交付</div>
+            <p class="card-text">結構化作業落地成程式，配齊角色架構、預算上限與可量化驗收標準。</p>
+          </div>
+        </div>
+
+        <div class="divider-footer">
+          <span>一句話核心結論：<strong style="color:var(--text);">AI 可以負責執行與收資料，但思考脈絡與驗收標準必須由人把持。</strong></span>
+          <span class="mono">7 Slides</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 2 -->
+      <section class="slide-panel hidden" data-title="02 專用模型思維">
+        <div class="eyebrow">Part 01 · 模型策略</div>
+        <h2 class="slide-h2">即時畫面辨識：不要用 LLM 硬看，要叫 AI 幫你練「專用模型」</h2>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <strong style="font-size:15px;">❌ 直接拿通用 LLM 看畫面</strong>
+              <span class="pill pill-danger">延遲高</span>
+            </div>
+            <svg viewBox="0 0 320 82" style="width:100%;height:auto;margin-bottom:8px;" role="img" aria-label="通用 LLM 流程">
+              <rect x="4" y="18" width="76" height="44" rx="8" fill="var(--surface)" stroke="var(--border)" />
+              <text x="42" y="44" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">即時畫面</text>
+              <line x1="82" y1="40" x2="112" y2="40" stroke="var(--text-muted)" stroke-width="2" />
+              <polygon points="112,35 120,40 112,45" fill="var(--text-muted)" />
+              <rect x="122" y="18" width="84" height="44" rx="8" fill="var(--surface)" stroke="var(--danger)" stroke-width="1.5" />
+              <text x="164" y="38" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">通用 LLM</text>
+              <text x="164" y="53" text-anchor="middle" fill="var(--danger)" font-size="12">推理慢</text>
+              <line x1="208" y1="40" x2="234" y2="40" stroke="var(--text-muted)" stroke-width="2" />
+              <polygon points="234,35 242,40 234,45" fill="var(--text-muted)" />
+              <rect x="244" y="18" width="72" height="44" rx="8" fill="var(--surface)" stroke="var(--border)" />
+              <text x="280" y="44" text-anchor="middle" fill="var(--text-muted)" font-size="12">錯過時機</text>
+            </svg>
+            <ul class="list">
+              <li>畫面持續變動時，通用 LLM 推論速度遠跟不上即時反應需求。</li>
+              <li>每次呼叫算力與 API 成本高，不適合需要長時間盯畫面的場景。</li>
+            </ul>
+          </div>
+
+          <div class="card card-highlight">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <strong style="font-size:15px;">✅ 用 Coding Agent 訓練專用模型</strong>
+              <span class="pill pill-success">瞬間反應</span>
+            </div>
+            <svg viewBox="0 0 320 82" style="width:100%;height:auto;margin-bottom:8px;" role="img" aria-label="專用模型流程">
+              <rect x="4" y="18" width="76" height="44" rx="8" fill="var(--surface)" stroke="var(--border)" />
+              <text x="42" y="44" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">物體入鏡</text>
+              <line x1="82" y1="40" x2="112" y2="40" stroke="var(--primary)" stroke-width="2" />
+              <polygon points="112,35 120,40 112,45" fill="var(--primary)" />
+              <rect x="122" y="18" width="84" height="44" rx="8" fill="var(--surface)" stroke="var(--success)" stroke-width="1.5" />
+              <text x="164" y="38" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">專用模型</text>
+              <text x="164" y="53" text-anchor="middle" fill="var(--success)" font-size="12">極速辨識</text>
+              <line x1="208" y1="40" x2="234" y2="40" stroke="var(--primary)" stroke-width="2" />
+              <polygon points="234,35 242,40 234,45" fill="var(--primary)" />
+              <rect x="244" y="18" width="72" height="44" rx="8" fill="var(--surface)" stroke="var(--success)" />
+              <text x="280" y="44" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">即時輸出</text>
+            </svg>
+            <ul class="list">
+              <li>目標一進入畫面，專用影像辨識模型瞬間就能產出判斷，反應遠勝 LLM。</li>
+              <li>可低成本持續盯畫面，真正落地到即時分析與監控任務。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>實務做法：現在訓練專用模型的門檻已大幅降低。</strong>
+          不用自己從零手動洗幾千段影片；直接用平常用的 Coding Agent（如 Claude、Codex），<strong>先給一段範例影片並說清楚辨識目標，讓 AI 幫忙蒐集資料、寫訓練管線並練出專用影像模型</strong>。
+        </div>
+      </section>
+
+      <!-- SLIDE 3 -->
+      <section class="slide-panel hidden" data-title="03 領域 Know-how">
+        <div class="eyebrow" style="color:var(--accent);">Part 02 · 專業壁壘（匹克球動作分析案例）</div>
+        <h2 class="slide-h2">AI 講得頭頭是道，但你怎麼知道它給的建議是對的？</h2>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <span class="pill pill-warning">痛點 1 · 真偽難辨</span>
+            <div class="card-title">懂的地方看得出錯，進階卻無從判斷</div>
+            <p class="card-text">
+              國外已有商用 AI 匹克球動作分析工具。使用者看自己懂的基礎概念時，一眼就能抓出「AI 這裡講錯了」；但想往上學進階動作時，反而無法判斷 AI 的建議對自己究竟是好是壞。
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill pill-accent">痛點 2 · 分級落差</span>
+            <div class="card-title">職業選手的動作 ≠ 業餘該學的動作</div>
+            <p class="card-text">
+              運動有明確分級。職業比賽為了極限對抗設計的技術動作，若直接套用到一般業餘球友的場地與程度，不僅未必用得到，還可能適得其反。
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill pill-danger">痛點 3 · 資料雜訊</span>
+            <div class="card-title">網路教學百百種，誰的才是標準？</div>
+            <p class="card-text">
+              就算想自己優化與微調模型，網路上的教學資料良莠不齊甚至互相矛盾，沒有領域知識根本不知道該刪誰、留誰。
+            </p>
+          </div>
+        </div>
+
+        <div class="callout callout-accent">
+          <strong>會議共識解法（Human-in-the-Loop）：找領域專家帶你一起「校準 AI」。</strong><br />
+          當你自己還沒有足夠的專業判斷力時，最有效率的路徑是<strong>找專業人士（例如匹克球教練）一起檢視 AI 的輸出</strong>——由專家指出哪裡不對、哪些符合你目前的分級，再回頭把專用模型調整到真正適合你。這套方法適用於所有垂直專業領域。
+        </div>
+      </section>
+
+      <!-- SLIDE 4 -->
+      <section class="slide-panel hidden" data-title="04 程式與 AI 分工">
+        <div class="eyebrow" style="color:var(--success);">Part 03 · 工程落地原則</div>
+        <h2 class="slide-h2">格式化的資料交給程式抓，AI 負責「寫程式與顧程式」</h2>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-title">⚙️ 什麼應該交給確定性程式（Script）？</div>
+            <ul class="list">
+              <li><strong>高度結構化的資料</strong>：像 Excel 表格一樣，每一欄都有明確定義的資料。</li>
+              <li><strong>重複性高的自動化流水線</strong>：定時抓取、資料清洗、入庫、格式轉換。</li>
+              <li><strong>穩定且低成本</strong>：程式跑起來結果可預期、開銷極低，不浪費 Token。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">🤖 什麼才應該交給 AI Agent？</div>
+            <ul class="list">
+              <li><strong>把需求落地成程式碼</strong>：幫你撰寫資料抓取與自動化執行腳本。</li>
+              <li><strong>看顧與維護管線</strong>：遇到來源改版或報錯時，協助排查並修補程式。</li>
+              <li><strong>高層次整理與匯報</strong>：在資料收齊後做歸納分析，定期產出摘要報告。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>會中金句：</strong>「寫個程式去抓就好了，你幹嘛要 AI 親自去抓？AI 要幫你顧好怎麼抓的程式就好了。」
+        </div>
+      </section>
+
+      <!-- SLIDE 5 -->
+      <section class="slide-panel hidden" data-title="05 多 Agent 自動化">
+        <div class="eyebrow" style="color:var(--success);">Part 03 · One-shot 委託與實戰案例</div>
+        <h2 class="slide-h2">「只交代一次、幾天後直接收成果」到底可不可行？</h2>
+        <p class="lead" style="margin-bottom:16px;">
+          會中討論了一個很現實的情境：如果有完整想法與資源，但不想親手處理瑣事、或只有「三分鐘熱度」（講半小時後就想直接看成果），能不能讓 AI 自己一路做到結束？<strong>結論是：前提對了就可以，前提錯了會翻車。</strong>
+        </p>
+
+        <div class="grid grid-2">
+          <div class="card card-success">
+            <span class="pill pill-success">✅ 成功條件：架構先建好 + 本人懂專業</span>
+            <ul class="list" style="margin-top:12px;">
+              <li><strong>先建立團隊角色架構</strong>：善用 GitHub 上現成的 Agents 角色定義 Repo，把各職能分工先拉起來，就像先把公司組織建好。</li>
+              <li><strong>實際案例（回測系統雲端搬遷）</strong>：只要一開始給出完整清楚的 Prompt，系統就能連續自動執行一兩天。</li>
+              <li><strong>背景常駐運作環境</strong>：搭配家中 VPN 與多台本機／雲端主機持續跑任務，只在需要人類做決策時才通知回覆。</li>
+            </ul>
+          </div>
+
+          <div class="card card-danger">
+            <span class="pill pill-danger">❌ 翻車反例：零專業硬上（ChatQC 做遊戲案例）</span>
+            <ul class="list" style="margin-top:12px;">
+              <li><strong>無限額度也救不了</strong>：有人給 AI 無限額度開發遊戲，卻因為自己完全不懂遊戲開發，再怎麼對 AI 咆哮也做不出好成品。</li>
+              <li><strong>最後只能回歸基本功</strong>：不得不承認「我什麼都不懂，我要回去念書」。</li>
+              <li><strong>核心分野</strong>：具備互動、多材質等專業背景的人交代一次就能落地；不懂領域的人連方向與品質都無法判斷。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6 -->
+      <section class="slide-panel hidden" data-title="06 規格與驗收標準">
+        <div class="eyebrow">Part 03 · 實操心法（Muse One-shot 經驗）</div>
+        <h2 class="slide-h2">讓 AI 一次做對的關鍵：先潤飾 Prompt，再釘死「驗收標準」</h2>
+
+        <div class="grid grid-3" style="margin-bottom:18px;">
+          <div class="card">
+            <div class="mono text-primary" style="font-size:12px;font-weight:700;">STEP 01</div>
+            <div class="card-title">口語把劇本聊透</div>
+            <p class="card-text">先把背景前提、核心目標、脈絡與想法全部講清楚（花半小時口語溝通非常值得）。</p>
+          </div>
+          <div class="card">
+            <div class="mono text-primary" style="font-size:12px;font-weight:700;">STEP 02</div>
+            <div class="card-title">叫 AI 反寫成規格 Prompt</div>
+            <p class="card-text">借鏡 Muse One-shot 做法：請 AI 把目前討論總結潤飾成一份結構化 Prompt，補齊盲點。</p>
+          </div>
+          <div class="card">
+            <div class="mono text-primary" style="font-size:12px;font-weight:700;">STEP 03</div>
+            <div class="card-title">交給規劃 Agent 執行驗收</div>
+            <p class="card-text">把潤飾完的規格書丟給規劃／執行 Agent，對照驗收標準逐步交付，不靠猜測。</p>
+          </div>
+        </div>
+
+        <div style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--text);">一份合格的規格書，絕對不能漏掉的四大要素：</div>
+        <div class="grid grid-2">
+          <div class="card">
+            <span class="pill pill-primary">1. 核心用途與效益</span>
+            <p class="card-text" style="margin-top:8px;">開這些雲端資源、收這些資料，最終到底要拿來做什麼？預期能帶來什麼實際效益？</p>
+          </div>
+          <div class="card">
+            <span class="pill pill-warning">2. 成本上限（Cost Cap）</span>
+            <p class="card-text" style="margin-top:8px;">明確釘死花費紅線，例如「每月雲端美金開銷必須壓在多少以下」。</p>
+          </div>
+          <div class="card">
+            <span class="pill pill-accent">3. 安全性與實用性</span>
+            <p class="card-text" style="margin-top:8px;">不能只求「能動就好」，基本資安防護與日常操作好不好用必須一併納入檢查。</p>
+          </div>
+          <div class="card">
+            <span class="pill pill-success">4. 可量化驗收標準</span>
+            <p class="card-text" style="margin-top:8px;">沒有明確驗收標準，AI 根本無從判斷做到什麼程度才算完成交付。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7 -->
+      <section class="slide-panel hidden" data-title="07 總結與檢核表">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;">
+          <div>
+            <div class="eyebrow" style="color:var(--success);">Takeaways · 互動啟動檢核表</div>
+            <h2 class="slide-h2" style="margin-bottom:0;">啟動下一個 AI 自動化專案前，先勾選這 6 件事</h2>
+          </div>
+          <div class="pill pill-primary mono" style="font-size:13px;padding:6px 14px;">
+            準備度：<span id="checkScore">0 / 6 (0%)</span>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <label class="check-card">
+            <input type="checkbox" class="check-item" />
+            <span class="card-text"><strong>選對模型層級</strong><br />需要即時反應的視覺／分類任務，規劃為「訓練專用模型」而非直接呼叫 LLM。</span>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" class="check-item" />
+            <span class="card-text"><strong>補齊領域 Know-how</strong><br />確認自己懂這個領域，或已找到專業人士可幫忙校準 AI 輸出對錯。</span>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" class="check-item" />
+            <span class="card-text"><strong>程式化重複作業</strong><br />結構化資料抓取交給確定性程式，AI 專責撰寫與維護腳本。</span>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" class="check-item" />
+            <span class="card-text"><strong>角色分工就位</strong><br />先建立清楚的 Agent 角色與背景執行環境（本機／雲端／VPN）。</span>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" class="check-item" />
+            <span class="card-text"><strong>先對話再產出規格 Prompt</strong><br />把用途、成本上限、安全性與效益寫進結構化規格再動工。</span>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" class="check-item" />
+            <span class="card-text"><strong>定義明確驗收標準</strong><br />先做最小可行 POC（概念驗證）確認效益達標，再放大投入。</span>
+          </label>
+        </div>
+
+        <div id="checkFeedback" class="callout">
+          勾選上方檢核項，看看你的專案是否已具備 One-shot 啟動條件。記住會議金句：<strong>「整個思考脈絡，一定要由人自己把持。」</strong>
+        </div>
+      </section>
+
+    </main>
+
+    <footer id="slideFooterNav" class="footer-nav no-print">
+      <button id="btnPrev" type="button" class="btn">← 上一頁</button>
+      <div class="footer-label">會議簡報（一）· 通用 AI 實戰篇</div>
+      <button id="btnNext" type="button" class="btn btn-primary">下一頁 →</button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function initTheme() {
+      const saved = localStorage.getItem('briefing-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      let theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('themeBtn');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          theme = theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          localStorage.setItem('briefing-theme', theme);
+        });
+      }
+    })();
+
+    const slides = Array.from(document.querySelectorAll('.slide-panel'));
+    const slideTabs = document.getElementById('slideTabs');
+    const slideCounter = document.getElementById('slideCounter');
+    const progressBar = document.getElementById('progressBar');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const btnModeToggle = document.getElementById('btnModeToggle');
+    const btnPrint = document.getElementById('btnPrint');
+    const slideNavBar = document.getElementById('slideNavBar');
+    const slideFooterNav = document.getElementById('slideFooterNav');
+
+    let currentIdx = 0;
+    let isOverview = false;
+
+    slides.forEach((slide, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = slide.dataset.title || `第 ${idx + 1} 頁`;
+      btn.className = 'tab-btn';
+      btn.addEventListener('click', () => goToSlide(idx));
+      slideTabs.appendChild(btn);
+    });
+
+    function render() {
+      if (isOverview) {
+        slides.forEach(s => s.classList.remove('hidden'));
+        slideNavBar.style.display = 'none';
+        slideFooterNav.style.display = 'none';
+        btnModeToggle.textContent = '返回簡報模式';
+        return;
+      }
+      slideNavBar.style.display = 'flex';
+      slideFooterNav.style.display = 'flex';
+      btnModeToggle.textContent = '切換總覽閱讀';
+
+      slides.forEach((s, i) => s.classList.toggle('hidden', i !== currentIdx));
+      slideCounter.textContent = `第 ${currentIdx + 1} / ${slides.length} 頁`;
+      progressBar.style.width = `${((currentIdx + 1) / slides.length) * 100}%`;
+      btnPrev.disabled = currentIdx === 0;
+      btnNext.disabled = currentIdx === slides.length - 1;
+
+      Array.from(slideTabs.children).forEach((tab, i) => {
+        tab.classList.toggle('active', i === currentIdx);
+      });
+    }
+
+    function goToSlide(idx) {
+      currentIdx = Math.max(0, Math.min(slides.length - 1, idx));
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    btnPrev.addEventListener('click', () => goToSlide(currentIdx - 1));
+    btnNext.addEventListener('click', () => goToSlide(currentIdx + 1));
+    btnModeToggle.addEventListener('click', () => { isOverview = !isOverview; render(); });
+    btnPrint.addEventListener('click', () => window.print());
+
+    document.addEventListener('keydown', (e) => {
+      if (isOverview || e.target.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') goToSlide(currentIdx + 1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') goToSlide(currentIdx - 1);
+    });
+
+    const checkItems = Array.from(document.querySelectorAll('.check-item'));
+    const checkScore = document.getElementById('checkScore');
+    const checkFeedback = document.getElementById('checkFeedback');
+    checkItems.forEach(item => item.addEventListener('change', () => {
+      const done = checkItems.filter(c => c.checked).length;
+      const pct = Math.round((done / checkItems.length) * 100);
+      checkScore.textContent = `${done} / ${checkItems.length} (${pct}%)`;
+      if (done === checkItems.length) {
+        checkFeedback.innerHTML = '<strong style="color:var(--success);">全部達標！</strong>你的專案已具備高成功率的 One-shot 啟動條件，可以把潤飾好的規格交給 Agent 團隊跑第一個 POC。';
+      } else if (done >= 4) {
+        checkFeedback.innerHTML = '進度不錯！補齊最後一兩項（特別是<strong>成本上限與驗收標準</strong>），就能大幅降低 AI 跑偏的機率。';
+      } else {
+        checkFeedback.innerHTML = '建議先花 30 分鐘把脈絡聊透、補齊領域驗收人與規格清單再動工。記住會議金句：<strong>「整個思考脈絡，一定要由人自己把持。」</strong>';
+      }
+    }));
+
+    render();
+  </script>
+</body>
+</html>

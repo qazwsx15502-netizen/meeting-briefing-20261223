@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026/12/23 會議精華簡報總覽</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <div class="topbar-meta">
+          <span class="pill pill-primary">會議精華同步</span>
+          <span>2026-12-23</span>
+          <span>·</span>
+          <span>公開網頁版（免登入可直接瀏覽與轉傳）</span>
+        </div>
+        <h1 class="topbar-title">今日會議簡報總覽</h1>
+      </div>
+      <div class="controls">
+        <button id="themeBtn" type="button" class="btn">◐ 切換深淺色</button>
+      </div>
+    </header>
+
+    <section class="hero-box">
+      <div class="eyebrow">Meeting Briefing Portal</div>
+      <h2 class="slide-h1">給未與會同事的兩份獨立簡報</h2>
+      <p class="lead">
+        本次會議內容已依主題完整拆分為兩份獨立簡報網頁。每份簡報都支援<strong>投影片逐頁切換</strong>、<strong>一鍵總覽閱讀</strong>以及<strong>列印存成 PDF</strong>，你可以直接開啟觀看，或複製單份簡報連結分別轉傳給需要的同事。
+      </p>
+
+      <div class="grid grid-2">
+        <!-- Deck 1 Card -->
+        <article class="deck-card">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+              <span class="pill pill-primary">簡報一 · 通用 AI 實戰篇</span>
+              <span class="mono text-muted" style="font-size:12px;">7 頁</span>
+            </div>
+            <h3 style="margin:0 0 10px;font-size:20px;font-weight:800;line-height:1.35;">
+              AI 專用模型 × 領域 Know-how × Agent 自動化落地
+            </h3>
+            <p class="card-text" style="margin-bottom:12px;">
+              <strong>完全不含賭球／預測市場話題</strong>，適合所有想了解 AI 落地方法論的同事閱讀。
+            </p>
+            <ul class="list">
+              <li>為什麼即時畫面辨識要訓練「專用小模型」而非硬上 LLM</li>
+              <li>匹克球動作分析案例：沒有領域 Know-how 如何找專家校準 AI</li>
+              <li>結構化工作程式化、多 Agent 分工與 One-shot 驗收標準設計</li>
+              <li>內附互動式「AI 專案啟動前 6 項檢核表」</li>
+            </ul>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:8px;">
+            <a href="./ai-workflow.html" class="btn btn-primary" style="flex:1;">開啟簡報（一）→</a>
+            <button type="button" class="btn copy-link-btn" data-path="ai-workflow.html">複製連結</button>
+          </div>
+        </article>
+
+        <!-- Deck 2 Card -->
+        <article class="deck-card">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+              <span class="pill pill-warning">簡報二 · 運動預測市場專題</span>
+              <span class="mono text-muted" style="font-size:12px;">6 頁</span>
+            </div>
+            <h3 style="margin:0 0 10px;font-size:20px;font-weight:800;line-height:1.35;">
+              AI 即時辨識 × 預測市場運動套利構想與實務風險
+            </h3>
+            <p class="card-text" style="margin-bottom:12px;">
+              聚焦運動賽事預測市場與即時搶跑構想，完整呈現可行性評估與實戰踩坑教訓。
+            </p>
+            <ul class="list">
+              <li>出手瞬間即時畫面＋物理特徵判讀、程式 API 搶單與反手避險</li>
+              <li>棒球、NBA 籃球、足球三種球類的數據深度與樣本數對比</li>
+              <li>Polymarket / IBKR / Kalshi vs 台灣運彩 vs 地下盤橫向比較</li>
+              <li>內附「訊號延遲模擬器」與平台 360 天風控鎖帳實戰警示</li>
+            </ul>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:8px;">
+            <a href="./sports-prediction.html" class="btn btn-primary" style="flex:1;">開啟簡報（二）→</a>
+            <button type="button" class="btn copy-link-btn" data-path="sports-prediction.html">複製連結</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="callout">
+      <strong>小提示：</strong>如果你只想把「不含賭球」的內容傳給一般同事，直接點擊上方簡報一的<strong>「複製連結」</strong>即可單獨分享 <code>ai-workflow.html</code>，對方不會看到簡報二的內容。
+    </section>
+  </div>
+
+  <script>
+    (function initTheme() {
+      const saved = localStorage.getItem('briefing-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      let theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('themeBtn');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          theme = theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          localStorage.setItem('briefing-theme', theme);
+        });
+      }
+    })();
+
+    document.querySelectorAll('.copy-link-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const url = new URL(btn.dataset.path, window.location.href).href;
+        try {
+          await navigator.clipboard.writeText(url);
+          const orig = btn.textContent;
+          btn.textContent = '已複製 ✓';
+          setTimeout(() => btn.textContent = orig, 1600);
+        } catch {
+          prompt('請手動複製連結：', url);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
